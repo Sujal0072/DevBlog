@@ -1,0 +1,33 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} - DevBlog{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="post-detail">
+        <div class="post-detail-header">
+            <h1 class="post-detail-title">{{ post.title }}</h1>
+            <div class="post-detail-meta">
+                <span class="post-detail-author">@{{ post.author.username }}</span>
+                <span class="post-detail-date">{{ post.created_at|date:"F d, Y" }}</span>
+            </div>
+        </div>
+        
+        <div class="post-detail-content">
+            {{ post.content|linebreaks }}
+        </div>
+        
+        {% if user.is_authenticated and user == post.author %}
+            <div class="post-detail-actions">
+                <a href="{% url 'post_update' post.pk %}" class="btn btn-outline">Edit Post</a>
+                <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger">Delete Post</a>
+            </div>
+        {% endif %}
+        
+        <div class="post-detail-footer">
+            <a href="{% url 'posts_list' %}" class="back-link">← Back to Posts</a>
+        </div>
+    </article>
+</div>
+{% endblock %}
+

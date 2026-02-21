@@ -1,0 +1,42 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Dashboard - DevBlog{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">Your Dashboard</h1>
+        <p class="page-subtitle">Manage your posts</p>
+        <a href="{% url 'post_create' %}" class="btn btn-primary">Create New Post</a>
+    </div>
+    
+    {% if posts and posts|length > 0 %}
+        <div class="posts-list">
+            {% for post in posts %}
+                <article class="post-item">
+                    <div class="post-item-content">
+                        <h2 class="post-item-title">
+                            <a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a>
+                        </h2>
+                        <p class="post-item-excerpt">{{ post.content|truncatewords:50 }}</p>
+                        <div class="post-item-meta">
+                            <span class="post-item-date">{{ post.created_at|date:"M d, Y" }}</span>
+                        </div>
+                    </div>
+                    <div class="post-item-actions">
+                        <a href="{% url 'post_detail' post.pk %}" class="post-item-link">View</a>
+                        <a href="{% url 'post_update' post.pk %}" class="post-item-link">Edit</a>
+                        <a href="{% url 'post_delete' post.pk %}" class="post-item-link post-item-link-danger">Delete</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-posts">
+            <p>You haven't created any posts yet.</p>
+            <a href="{% url 'post_create' %}" class="btn btn-primary">Create Your First Post</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
